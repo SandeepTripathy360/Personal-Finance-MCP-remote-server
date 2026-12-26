@@ -1,0 +1,3 @@
+[submodule "MCP-server1"]
+	path = MCP-server1
+	url = https://github.com/SandeepTripathy360/MCP-server1.git
