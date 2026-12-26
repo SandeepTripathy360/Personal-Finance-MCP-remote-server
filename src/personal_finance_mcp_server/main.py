@@ -45,6 +45,12 @@ def init_db() -> None:
         )
 
 
+# Hosted FastMCP platforms load the `mcp` object from this module and do not
+# execute the `__main__` block. Initialize the schema during import so tools
+# have their tables even when the platform starts the server directly.
+init_db()
+
+
 def main() -> None:
     """Initialize storage and run the authenticated HTTP MCP server."""
     if not AUTH_TOKEN:
