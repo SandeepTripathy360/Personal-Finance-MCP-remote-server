@@ -1,15 +1,17 @@
 
 import json
+import asyncio
 
-from ..server import CATEGORIES_PATH, mcp
+from ..config import CATEGORIES_PATH
+from ..server import mcp
 
 @mcp.tool()
-def get_categories():
+async def get_categories():
     """Return all available expense categories and subcategories."""
 
     try:
-        with open(CATEGORIES_PATH, "r", encoding="utf-8") as file:
-            categories = json.load(file)
+        text = await asyncio.to_thread(CATEGORIES_PATH.read_text, encoding="utf-8")
+        categories = json.loads(text)
 
         return {
             "status": "ok",
